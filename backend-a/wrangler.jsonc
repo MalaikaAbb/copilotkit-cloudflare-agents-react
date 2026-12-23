@@ -1,0 +1,13 @@
+// HARNESS: page agents Worker, group A (no doc step: each guide page's agent is a Durable Object
+// class here, declared the way the quickstart's wrangler.jsonc declares Assistant).
+// The builder of group A adds one binding + one migration class per page agent.
+{
+  "name": "agent-a",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": []
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": [] }]
+}

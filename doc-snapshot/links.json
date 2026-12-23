@@ -1,0 +1,290 @@
+{
+ "root": "cloudflare-agents",
+ "savedAt": "2026-12-23",
+ "pages": {
+  "/cloudflare-agents/frontend-tools": [
+   "/cloudflare-agents/generative-ui",
+   "/cloudflare-agents/human-in-the-loop",
+   "/cloudflare-agents/inspector"
+  ],
+  "/cloudflare-agents/quickstart": [
+   "/cloudflare-agents/inspector"
+  ],
+  "/cloudflare-agents/telemetry": [],
+  "/cloudflare-agents/webmcp": [
+   "/cloudflare-agents/frontend-tools"
+  ],
+  "/cloudflare-agents/multi-agent/subagents": [
+   "/cloudflare-agents/shared-state",
+   "/cloudflare-agents/shared-state/streaming"
+  ],
+  "/cloudflare-agents/build-with-agents": [],
+  "/cloudflare-agents/prebuilt-components/sidebar": [
+   "/cloudflare-agents/custom-look-and-feel/slots",
+   "/cloudflare-agents/migrate/v2",
+   "/cloudflare-agents/prebuilt-components/chat",
+   "/cloudflare-agents/prebuilt-components/chat-controls",
+   "/cloudflare-agents/prebuilt-components/copilot-threads-drawer",
+   "/cloudflare-agents/prebuilt-components/popup"
+  ],
+  "/cloudflare-agents/community-frameworks": [],
+  "/cloudflare-agents/prebuilt-components/chat": [
+   "/cloudflare-agents/custom-look-and-feel/css",
+   "/cloudflare-agents/custom-look-and-feel/headless-ui",
+   "/cloudflare-agents/custom-look-and-feel/slots",
+   "/cloudflare-agents/headless-threads",
+   "/cloudflare-agents/migrate/v2",
+   "/cloudflare-agents/prebuilt-components/copilot-threads-drawer",
+   "/cloudflare-agents/prebuilt-components/popup",
+   "/cloudflare-agents/prebuilt-components/sidebar"
+  ],
+  "/cloudflare-agents/prebuilt-components/popup": [
+   "/cloudflare-agents/custom-look-and-feel/slots",
+   "/cloudflare-agents/migrate/v2",
+   "/cloudflare-agents/prebuilt-components/chat",
+   "/cloudflare-agents/prebuilt-components/chat-controls",
+   "/cloudflare-agents/prebuilt-components/sidebar"
+  ],
+  "/cloudflare-agents/multimodal-attachments": [],
+  "/cloudflare-agents/prebuilt-components/chat-controls": [
+   "/cloudflare-agents/intelligence/capture-interactions"
+  ],
+  "/cloudflare-agents/generative-ui/reasoning": [
+   "/cloudflare-agents/custom-look-and-feel/reasoning-messages"
+  ],
+  "/cloudflare-agents/voice": [
+   "/cloudflare-agents/multimodal-attachments"
+  ],
+  "/cloudflare-agents/custom-look-and-feel/css": [
+   "/cloudflare-agents/custom-look-and-feel/headless-ui",
+   "/cloudflare-agents/custom-look-and-feel/slots"
+  ],
+  "/cloudflare-agents/custom-look-and-feel/headless-ui": [
+   "/cloudflare-agents/custom-look-and-feel/slots",
+   "/cloudflare-agents/programmatic-control"
+  ],
+  "/cloudflare-agents/custom-look-and-feel/slots": [
+   "/cloudflare-agents/custom-look-and-feel/markdown",
+   "/cloudflare-agents/generative-ui/tool-rendering"
+  ],
+  "/cloudflare-agents/custom-look-and-feel/markdown": [
+   "/cloudflare-agents/custom-look-and-feel/slots",
+   "/cloudflare-agents/generative-ui/tool-rendering"
+  ],
+  "/cloudflare-agents/custom-look-and-feel/reasoning-messages": [],
+  "/cloudflare-agents/prebuilt-components/copilot-threads-drawer": [
+   "/cloudflare-agents/AG-UI-Streams",
+   "/cloudflare-agents/headless-threads",
+   "/cloudflare-agents/prebuilt-components/chat",
+   "/cloudflare-agents/threads-lifecycle"
+  ],
+  "/cloudflare-agents/generative-ui/tool-based": [
+   "/cloudflare-agents/custom-look-and-feel/headless-ui",
+   "/cloudflare-agents/generative-ui/tool-rendering",
+   "/cloudflare-agents/human-in-the-loop"
+  ],
+  "/cloudflare-agents/headless-threads": [
+   "/cloudflare-agents/intelligence/quickstart",
+   "/cloudflare-agents/intelligence/self-hosting",
+   "/cloudflare-agents/intelligence/threads-explained",
+   "/cloudflare-agents/prebuilt-components/copilot-threads-drawer",
+   "/cloudflare-agents/threads-import",
+   "/cloudflare-agents/threads-lifecycle"
+  ],
+  "/cloudflare-agents/generative-ui/tool-rendering": [],
+  "/cloudflare-agents/generative-ui/state-rendering": [
+   "/cloudflare-agents/shared-state",
+   "/cloudflare-agents/shared-state/streaming"
+  ],
+  "/cloudflare-agents/generative-ui/components": [
+   "/cloudflare-agents/generative-ui/components/catalogs",
+   "/cloudflare-agents/generative-ui/components/from-a2ui",
+   "/cloudflare-agents/generative-ui/components/markdown-mode",
+   "/cloudflare-agents/generative-ui/components/standard-catalog",
+   "/cloudflare-agents/generative-ui/components/state-and-actions",
+   "/cloudflare-agents/generative-ui/components/surfaces",
+   "/cloudflare-agents/generative-ui/components/theming",
+   "/cloudflare-agents/generative-ui/components/transports",
+   "/cloudflare-agents/inspector"
+  ],
+  "/cloudflare-agents/generative-ui/components/standard-catalog": [
+   "/cloudflare-agents/generative-ui/components/catalogs",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/audio-player",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/badge",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/blockquote",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/bold",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/box",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/button",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/caption",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/card",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/carousel",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/chart",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/check-box",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/choice-picker",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/citation",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/code",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/column",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/date-time-input",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/divider",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/entity-card",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/favicon",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/flashcard-flip",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/flow",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/follow-up",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/form",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/grid",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/html-view",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/icon",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/image",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/image-grid",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/italic",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/label",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/link",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/link-card",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/list",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/map",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/markdown",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/math",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/modal",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/popover",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/pressable",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/pulse-indicator",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/radio",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/radio-group",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/row",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/segmented-control",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/select",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/shimmer-text",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/slider",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/spacer",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/strikethrough",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/svg",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/table",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/tabs",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/text",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/text-area",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/text-field",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/title",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/tooltip",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/underline",
+   "/cloudflare-agents/generative-ui/components/standard-catalog/video",
+   "/cloudflare-agents/generative-ui/components/theming"
+  ],
+  "/cloudflare-agents/generative-ui/components/state-and-actions": [
+   "/cloudflare-agents/generative-ui/components/catalogs"
+  ],
+  "/cloudflare-agents/generative-ui/components/theming": [],
+  "/cloudflare-agents/generative-ui/components/transports": [
+   "/cloudflare-agents/generative-ui/components/markdown-mode",
+   "/cloudflare-agents/generative-ui/components/standard-catalog"
+  ],
+  "/cloudflare-agents/generative-ui/components/markdown-mode": [
+   "/cloudflare-agents/generative-ui/components/state-and-actions",
+   "/cloudflare-agents/generative-ui/components/surfaces",
+   "/cloudflare-agents/generative-ui/components/transports"
+  ],
+  "/cloudflare-agents/generative-ui/components/from-a2ui": [
+   "/cloudflare-agents/generative-ui/components/catalogs",
+   "/cloudflare-agents/generative-ui/components/markdown-mode",
+   "/cloudflare-agents/generative-ui/components/standard-catalog",
+   "/cloudflare-agents/generative-ui/components/state-and-actions",
+   "/cloudflare-agents/generative-ui/components/surfaces"
+  ],
+  "/cloudflare-agents/generative-ui/a2ui": [
+   "/cloudflare-agents/generative-ui/a2ui/dynamic-schema",
+   "/cloudflare-agents/generative-ui/a2ui/fixed-schema",
+   "/cloudflare-agents/generative-ui/a2ui/styling",
+   "/cloudflare-agents/generative-ui/components"
+  ],
+  "/cloudflare-agents/generative-ui/components/surfaces": [
+   "/cloudflare-agents/generative-ui/components",
+   "/cloudflare-agents/generative-ui/components/catalogs"
+  ],
+  "/cloudflare-agents/generative-ui/json-render": [
+   "/cloudflare-agents/generative-ui/hashbrown"
+  ],
+  "/cloudflare-agents/generative-ui/hashbrown": [
+   "/cloudflare-agents/generative-ui/json-render"
+  ],
+  "/cloudflare-agents/generative-ui/a2ui/dynamic-schema": [
+   "/cloudflare-agents/generative-ui/a2ui/fixed-schema"
+  ],
+  "/cloudflare-agents/generative-ui/components/catalogs": [
+   "/cloudflare-agents/generative-ui/components",
+   "/cloudflare-agents/generative-ui/components/standard-catalog",
+   "/cloudflare-agents/generative-ui/components/state-and-actions"
+  ],
+  "/cloudflare-agents/generative-ui/a2ui/fixed-schema": [
+   "/cloudflare-agents/generative-ui/a2ui/advanced",
+   "/cloudflare-agents/generative-ui/a2ui/dynamic-schema"
+  ],
+  "/cloudflare-agents/generative-ui/mcp-apps": [
+   "/cloudflare-agents/intelligence/quickstart"
+  ],
+  "/cloudflare-agents/generative-ui/open-generative-ui": [
+   "/cloudflare-agents/frontend-tools"
+  ],
+  "/cloudflare-agents/shared-state": [
+   "/cloudflare-agents/inspector",
+   "/cloudflare-agents/programmatic-control",
+   "/cloudflare-agents/shared-state/agent-readonly",
+   "/cloudflare-agents/shared-state/rendering-in-app",
+   "/cloudflare-agents/shared-state/streaming"
+  ],
+  "/cloudflare-agents/shared-state/streaming": [
+   "/cloudflare-agents/shared-state"
+  ],
+  "/cloudflare-agents/shared-state/rendering-in-app": [
+   "/cloudflare-agents/shared-state",
+   "/cloudflare-agents/shared-state/agent-readonly",
+   "/cloudflare-agents/shared-state/streaming"
+  ],
+  "/cloudflare-agents/shared-state/agent-readonly": [
+   "/cloudflare-agents/inspector",
+   "/cloudflare-agents/shared-state",
+   "/cloudflare-agents/shared-state/streaming"
+  ],
+  "/cloudflare-agents/human-in-the-loop": [
+   "/cloudflare-agents/human-in-the-loop/headless",
+   "/cloudflare-agents/human-in-the-loop/useInterrupt",
+   "/cloudflare-agents/inspector"
+  ],
+  "/cloudflare-agents/human-in-the-loop/useInterrupt": [
+   "/cloudflare-agents/human-in-the-loop",
+   "/cloudflare-agents/human-in-the-loop/headless"
+  ],
+  "/cloudflare-agents/human-in-the-loop/headless": [
+   "/cloudflare-agents/human-in-the-loop",
+   "/cloudflare-agents/human-in-the-loop/useInterrupt"
+  ],
+  "/cloudflare-agents/human-in-the-loop/governed-actions": [
+   "/cloudflare-agents/frontend-tools",
+   "/cloudflare-agents/human-in-the-loop",
+   "/cloudflare-agents/human-in-the-loop/useInterrupt"
+  ],
+  "/cloudflare-agents/inspector": [
+   "/cloudflare-agents/AG-UI-Streams",
+   "/cloudflare-agents/agent-config",
+   "/cloudflare-agents/agentic-protocols/ag-ui",
+   "/cloudflare-agents/backend/copilot-runtime",
+   "/cloudflare-agents/backend/runtime-endpoints",
+   "/cloudflare-agents/frontend-tools",
+   "/cloudflare-agents/generative-ui/components",
+   "/cloudflare-agents/headless-threads",
+   "/cloudflare-agents/intelligence/learned-skills",
+   "/cloudflare-agents/intelligence/overview",
+   "/cloudflare-agents/intelligence/quickstart",
+   "/cloudflare-agents/learning",
+   "/cloudflare-agents/quickstart",
+   "/cloudflare-agents/shared-state",
+   "/cloudflare-agents/shared-state/agent-readonly",
+   "/cloudflare-agents/troubleshooting/debug-mode",
+   "/cloudflare-agents/troubleshooting/error-debugging",
+   "/cloudflare-agents/vs-code-extension"
+  ],
+  "/cloudflare-agents/vs-code-extension": [
+   "/cloudflare-agents/troubleshooting/event-inspector",
+   "/cloudflare-agents/troubleshooting/hook-explorer"
+  ]
+ }
+}
