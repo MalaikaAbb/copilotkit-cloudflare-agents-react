@@ -273,7 +273,9 @@
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    20
+   ],
    "notes": [],
    "links": []
   },
@@ -286,7 +288,9 @@
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    21
+   ],
    "notes": [],
    "links": []
   },
@@ -333,7 +337,9 @@
    "docPath": "generative-ui/components/surfaces",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    24
+   ],
    "notes": [],
    "links": []
   },
@@ -346,7 +352,9 @@
    "docPath": "generative-ui/components/catalogs",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    24
+   ],
    "notes": [],
    "links": []
   },
@@ -359,7 +367,9 @@
    "docPath": "generative-ui/components/standard-catalog",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    24
+   ],
    "notes": [],
    "links": []
   },
@@ -372,7 +382,9 @@
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    24
+   ],
    "notes": [],
    "links": []
   },
@@ -385,7 +397,9 @@
    "docPath": "generative-ui/components/theming",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    24
+   ],
    "notes": [],
    "links": []
   },
@@ -432,7 +446,9 @@
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    24
+   ],
    "notes": [],
    "links": []
   },
@@ -445,7 +461,9 @@
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    22
+   ],
    "notes": [],
    "links": []
   },
@@ -458,7 +476,9 @@
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    22
+   ],
    "notes": [],
    "links": []
   },
@@ -471,7 +491,9 @@
    "docPath": "generative-ui/json-render",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    22
+   ],
    "notes": [],
    "links": []
   },
@@ -484,7 +506,9 @@
    "docPath": "generative-ui/hashbrown",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    22
+   ],
    "notes": [],
    "links": []
   },
@@ -497,7 +521,9 @@
    "docPath": "generative-ui/mcp-apps",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    23
+   ],
    "notes": [],
    "links": []
   },
@@ -510,7 +536,9 @@
    "docPath": "generative-ui/open-generative-ui",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    23
+   ],
    "notes": [],
    "links": []
   },

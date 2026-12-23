@@ -52,3 +52,8 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/cl
 - **#17** WebMCP: `searchOrders` is never defined.
 - **#18** Sub-agents: the page never shows where the sub-agent tools' `state` comes from (the same gap as #5); the harness supplies it (`ADDED:`).
 - **#19** The agent snippets import `zod`, which no install step lists (it comes in through `ai`).
+- **#20** Components as Tools: only the `useComponent` call is shown; `BarChart` / `PieChart` and their schemas are never defined (team QA doc notes the same for `BarChart`; harness copies from the showcase).
+- **#21** Tool Call Rendering: the provider targets `default`, which the runtime never registers (one-string rename to the registered name); the `suggestions` helper it imports is never shown.
+- **#22** Dynamic / Fixed Schema A2UI, JSON Render, Hashbrown: the agent code is excerpts of a larger agent (`src/agent/tools.ts`, `a2ui.ts`, `agents.ts`) that the pages never give whole; Fixed Schema's renderers use primitives the page never shows.
+- **#23** MCP Apps and Open Generative UI: the runtime blocks use an `agents` record and agents the pages never define; Open Generative UI's advanced block ends mid-JSX and uses a `Chat` it never shows; MCP Apps' route defaults to `https://mcp.excalidraw.com` while the page's later snippet uses `…/mcp` (the doc's `MCP_SERVER_URL` override is set).
+- **#24** Components and surfaces sub-pages: the provider names no agent (the runtime has no `default`); `Product` / `ProductRow` (Surfaces), `Airport` / `Arrow` (Adopt from A2UI) and the `Cart` type (State and actions) are never defined; `shopUI` is split across several blocks.
