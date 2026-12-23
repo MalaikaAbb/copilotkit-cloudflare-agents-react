@@ -25,6 +25,9 @@ import { Composer } from "./composer";
 import { EmptyState } from "./empty-state";
 import { TypingIndicator } from "./typing-indicator";
 
+// ADDED: the page calls generateMessageId() but never defines or imports it (no package exports it).
+const generateMessageId = () => crypto.randomUUID();
+
 export function Chat() {
   // @region[use-agent-simple]
   const { agent } = useAgent({ agentId: "headless-simple" });
@@ -35,7 +38,7 @@ export function Chat() {
     const trimmed = text.trim();
     if (!trimmed || agent.isRunning) return;
     agent.addMessage({
-      id: crypto.randomUUID(),
+      id: generateMessageId(),
       role: "user",
       content: trimmed,
     });

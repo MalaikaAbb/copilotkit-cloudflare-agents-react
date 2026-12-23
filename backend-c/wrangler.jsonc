@@ -7,7 +7,21 @@
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "durable_objects": {
-    "bindings": []
+    "bindings": [
+      { "name": "SharedStateReadWrite", "class_name": "SharedStateReadWrite" },
+      { "name": "SharedStateStreaming", "class_name": "SharedStateStreaming" },
+      { "name": "ReadonlyStateAgentContext", "class_name": "ReadonlyStateAgentContext" },
+      { "name": "HitlInChat", "class_name": "HitlInChat" },
+      { "name": "Interrupt", "class_name": "Interrupt" },
+      { "name": "Subagents", "class_name": "Subagents" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": [] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": [
+      "SharedStateReadWrite",
+      "SharedStateStreaming",
+      "ReadonlyStateAgentContext",
+      "HitlInChat",
+      "Interrupt",
+      "Subagents"
+    ] }]
 }

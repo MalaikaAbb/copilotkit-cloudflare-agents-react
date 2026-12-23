@@ -1,13 +1,19 @@
 /**
- * Group B pages (generative UI) of docs.copilotkit.ai/openai-agents-python.
- * Page agents: backend/group_b.py on 8093, registered in frontend/harness/agents-b.ts.
+ * Group B pages (generative UI) of docs.copilotkit.ai/cloudflare-agents.
+ * Page agents: Durable Object classes in backend-b/ (Worker on 8662), registered in
+ * frontend/harness/agents-b.ts or in the pages' own runtime routes (app/api/copilotkit-*).
+ * The components pages use the quickstart agent "assistant" (quickstart Worker, 8660).
  */
 export const PAGES_B = [
   {
     id: 'tool-rendering', name: 'Generative UI - Tool Rendering (per-tool)', videoName: 'ToolRendering',
     docPath: 'generative-ui/tool-rendering', route: 'tool-rendering',
-    ideFile: 'frontend/app/tool-rendering/page.tsx', startLine: 70, endLine: 130,
-    extraTabs: [{ filePath: 'backend/b_tool_rendering.py', startLine: 1, endLine: 76 }],
+    ideFile: 'frontend/app/tool-renderers.tsx', startLine: 1, endLine: 68,
+    extraTabs: [
+      { filePath: 'frontend/app/tool-rendering/page.tsx', startLine: 1, endLine: 14 },
+      { filePath: 'backend-b/src/showcase/tools.ts', startLine: 202, endLine: 210 },
+      { filePath: 'backend-b/src/showcase/agents.ts', startLine: 93, endLine: 110 },
+    ],
     prompt: "What's the weather in San Francisco?",
   },
   {
@@ -33,7 +39,7 @@ export const PAGES_B = [
   {
     id: 'mcp-apps', name: 'Generative UI - MCP Apps', videoName: 'McpApps',
     docPath: 'generative-ui/mcp-apps', route: 'mcp-apps',
-    ideFile: 'frontend/app/api/copilotkit-mcp-apps/[[...slug]]/route.ts', startLine: 41, endLine: 66,
+    ideFile: 'frontend/app/api/copilotkit-mcp-apps/[[...slug]]/route.ts', startLine: 23, endLine: 47,
     prompt: 'Use Excalidraw to draw a simple flowchart with three steps.',
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
@@ -41,7 +47,7 @@ export const PAGES_B = [
     id: 'json-render', name: 'Generative UI - JSON Render', videoName: 'JsonRender',
     docPath: 'generative-ui/json-render', route: 'declarative-json-render',
     ideFile: 'frontend/app/declarative-json-render/page.tsx', startLine: 1, endLine: 19,
-    extraTabs: [{ filePath: 'backend/demo_agents/byoc_json_render.py', startLine: 140, endLine: 148 }],
+    extraTabs: [{ filePath: 'backend-b/src/showcase/agents.ts', startLine: 174, endLine: 177 }],
     prompt: "Show me the sales dashboard with metrics and a revenue chart",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
@@ -49,7 +55,7 @@ export const PAGES_B = [
     id: 'hashbrown', name: 'Generative UI - Hashbrown', videoName: 'Hashbrown',
     docPath: 'generative-ui/hashbrown', route: 'declarative-hashbrown',
     ideFile: 'frontend/app/declarative-hashbrown/page.tsx', startLine: 1, endLine: 30,
-    extraTabs: [{ filePath: 'backend/demo_agents/byoc_hashbrown.py', startLine: 1, endLine: 19 }],
+    extraTabs: [{ filePath: 'backend-b/src/showcase/agents.ts', startLine: 169, endLine: 172 }],
     prompt: "Show me a sales summary with a chart",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
@@ -57,22 +63,15 @@ export const PAGES_B = [
     id: 'open-generative-ui', name: 'Generative UI - Open Generative UI', videoName: 'OpenGenerativeUI',
     docPath: 'generative-ui/open-generative-ui', route: 'open-gen-ui',
     ideFile: 'frontend/app/open-gen-ui/page.tsx', startLine: 9, endLine: 49,
+    extraTabs: [{ filePath: 'frontend/app/api/copilotkit-ogui/route.ts', startLine: 1, endLine: 41 }],
     prompt: "Make a small quicksort visualization.",
-    timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
-  },
-  {
-    id: 'a2ui', name: 'Generative UI - A2UI', videoName: 'A2UI',
-    docPath: 'generative-ui/a2ui', route: 'declarative-gen-ui',
-    ideFile: 'frontend/app/declarative-gen-ui/page.tsx', startLine: 1, endLine: 40,
-    extraTabs: [{ filePath: 'backend/demo_agents/a2ui_dynamic.py', startLine: 210, endLine: 238 }],
-    prompt: "Show me my sales dashboard for this quarter.",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
   {
     id: 'a2ui-dynamic', name: 'Generative UI - A2UI Dynamic Schema', videoName: 'A2UIDynamicSchema',
     docPath: 'generative-ui/a2ui/dynamic-schema', route: 'declarative-gen-ui',
     ideFile: 'frontend/app/declarative-gen-ui/page.tsx', startLine: 1, endLine: 40,
-    extraTabs: [{ filePath: 'backend/demo_agents/a2ui_dynamic.py', startLine: 210, endLine: 238 }],
+    extraTabs: [{ filePath: 'backend-b/src/showcase/agents.ts', startLine: 187, endLine: 218 }],
     prompt: "Show my team performance.",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
@@ -80,7 +79,10 @@ export const PAGES_B = [
     id: 'a2ui-fixed', name: 'Generative UI - A2UI Fixed Schema', videoName: 'A2UIFixedSchema',
     docPath: 'generative-ui/a2ui/fixed-schema', route: 'a2ui-fixed-schema',
     ideFile: 'frontend/app/a2ui-fixed-schema/page.tsx', startLine: 1, endLine: 40,
-    extraTabs: [{ filePath: 'backend/demo_agents/a2ui_fixed.py', startLine: 15, endLine: 87 }],
+    extraTabs: [
+      { filePath: 'frontend/app/a2ui-fixed-schema/a2ui/renderers.tsx', startLine: 26, endLine: 108 },
+      { filePath: 'backend-b/src/showcase/a2ui.ts', startLine: 62, endLine: 99 },
+    ],
     prompt: "Find me a flight from SFO to JFK on United for $289.",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
@@ -130,14 +132,14 @@ export const PAGES_B = [
     id: 'tool-based', name: 'Generative UI - Components as Tools', videoName: 'ComponentsAsTools',
     docPath: 'generative-ui/tool-based', route: 'gen-ui-tool-based',
     ideFile: 'frontend/app/gen-ui-tool-based/page.tsx', startLine: 12, endLine: 53,
-    extraTabs: [{ filePath: 'backend/b_tool_based.py', startLine: 1, endLine: 29 }],
+    extraTabs: [{ filePath: 'backend-b/src/tool-based.ts', startLine: 1, endLine: 24 }],
     prompt: "Show me a pie chart of my monthly expenses: rent 1200, food 400, transport 150.",
   },
   {
     id: 'state-rendering', name: 'Generative UI - State Rendering', videoName: 'StateRendering',
     docPath: 'generative-ui/state-rendering', route: 'shared-state-streaming',
-    // Same demo, agent and route as group C's shared-state/streaming (identical doc code; agent in backend/c_shared_state_streaming.py, 8094).
-    ideFile: 'backend/c_shared_state_streaming.py', startLine: 1, endLine: 72,
+    // Same demo, agent and route as group C's shared-state/streaming (identical doc code; agent in backend-c/src/state-streaming.ts, 8663).
+    ideFile: 'backend-c/src/state-streaming.ts', startLine: 1, endLine: 60,
     extraTabs: [{ filePath: 'frontend/app/shared-state-streaming/page.tsx', startLine: 25, endLine: 43 }],
     prompt: "Write a short poem about autumn leaves.",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },

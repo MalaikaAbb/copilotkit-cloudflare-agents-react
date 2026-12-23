@@ -1,9 +1,9 @@
-// Doc: /openai-agents-python/headless-threads, step 1 "server.ts" (verbatim below the HARNESS block).
+// Doc: /cloudflare-agents/headless-threads, step 1 "server.ts" (verbatim below the HARNESS block).
 // HARNESS (begin): the snippet uses `agent` and `verifyAppSession` but never defines them, and
 // shows no route/handler. Minimal stand-ins so the route can load at all:
 import { createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
 import { HttpAgent } from "@ag-ui/client";
-const agent = new HttpAgent({ url: "http://localhost:8092/threads" }); // HARNESS: group A backend
+const agent = new HttpAgent({ url: "http://localhost:8661/agents/threads" }); // HARNESS: group A page Worker (backend-a/src/threads.ts), never 8000
 async function verifyAppSession(_request: Request) {
   return { user: { id: "qa-user", name: "QA User" } }; // HARNESS: no auth in this harness
 }

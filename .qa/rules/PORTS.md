@@ -254,4 +254,6 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8652 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only; doc: 8200, via PORT) |
 | copilotkit-cloudflare-agents-react (`cloudflare-agents/react`) | 3410 | frontend (Next.js; Copilot Runtime at /api/copilotkit*) |
 |  | 8660 | quickstart Worker (backend/, the doc's `npx wrangler dev`; doc 8000, --port) |
-|  | 8661 | page agents Worker (backend-pages/, one Durable Object agent per page, wrangler dev --port) |
+|  | 8661 | page agents Worker A (backend-a/): chat, look and feel, threads, frontend tools |
+|  | 8662 | page agents Worker B (backend-b/): generative UI |
+|  | 8663 | page agents Worker C (backend-c/): shared state, HITL, WebMCP, sub-agents |

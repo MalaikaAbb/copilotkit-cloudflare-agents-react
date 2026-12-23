@@ -1,5 +1,5 @@
 "use client"; // HARNESS: Next route needs a client component
-// Doc: https://docs.copilotkit.ai/openai-agents-python/prebuilt-components/chat-controls ("Control the open state")
+// Doc: https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/chat-controls ("Control the open state")
 import { useState } from "react";
 import { CopilotSidebar } from "@copilotkit/react-core/v2";
 

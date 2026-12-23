@@ -1,7 +1,7 @@
-// Doc: https://docs.copilotkit.ai/langgraph-python/voice (Custom transcription backends), verbatim.
-// src/lib/transcription-service.ts
+// Doc: https://docs.copilotkit.ai/cloudflare-agents/voice (Custom transcription backends), verbatim.
 import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
 import { OpenAI } from "openai";
+import { probeHeaderFetch } from "@/lib/cloudflare-agents";
 
 const OPENAI_TRANSCRIPTION_URL = "https://api.openai.com/v1";
 
@@ -15,6 +15,9 @@ export function createTranscriptionService(
     openai: new OpenAI({
       apiKey,
       baseURL: env.OPENAI_TRANSCRIPTION_BASE_URL ?? OPENAI_TRANSCRIPTION_URL,
+      // The probe's aimock headers, for test stacks that point
+      // OPENAI_TRANSCRIPTION_BASE_URL at aimock.
+      fetch: probeHeaderFetch,
     }),
   });
 }

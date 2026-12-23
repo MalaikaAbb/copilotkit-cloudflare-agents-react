@@ -9,11 +9,11 @@ import {
 } from "@copilotkit/runtime/v2";
 import { HttpAgent } from "@ag-ui/client";
 
-const agent = new HttpAgent({ url: "http://localhost:8092/threads" }); // HARNESS: group A backend
+const agent = new HttpAgent({ url: "http://localhost:8661/agents/threads" }); // HARNESS: group A page Worker (backend-a/src/threads.ts), never 8000
 
 const runtime = new CopilotRuntime({
   agents: {
-    openai_agent: agent,
+    assistant: agent, // HARNESS: the quickstart's agent name
     // HARNESS: the Threads Drawer page's provider has no agentId, so it resolves to "default".
     default: agent,
   },

@@ -1,6 +1,6 @@
 "use client";
 // Doc: generative-ui/components/standard-catalog "Drop components" (appUI with standardUI.omit), verbatim.
-// HARNESS: provider + chat on openai_agent (the quickstart agent).
+// HARNESS: provider + chat on assistant (the quickstart agent).
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { createGenerativeUI, standardUI } from "@copilotkit/react-core/v2/generative-ui";
@@ -14,7 +14,7 @@ export const appUI = createGenerativeUI({
 export default function Page() {
   return (
     <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: appUI }}>
-      <div style={{ height: "100vh" }}><CopilotChat agentId="openai_agent" /></div>
+      <div style={{ height: "100vh" }}><CopilotChat agentId="assistant" /></div>
     </CopilotKitProvider>
   );
 }

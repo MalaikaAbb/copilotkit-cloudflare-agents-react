@@ -1,6 +1,6 @@
 "use client"; // HARNESS
 // HARNESS page: the doc shows no page, provider or agent. Mounted under the quickstart's
-// <CopilotKit agent="openai_agent"> (layout.tsx); OpenAIAgentsAgent hands frontend tools to the model.
+// <CopilotKit agent="assistant"> (layout.tsx); the Cloudflare Assistant (withAGUI) hands frontend tools to the model via run.streamTextOptions().
 import { CopilotChat } from "@copilotkit/react-core/v2";
 import { GovernedActionApproval, GovernedActionTool } from "./governed";
 

@@ -21,11 +21,14 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 - Ports (never 3000 / 8000):
   - **3410**: frontend (Next.js; Copilot Runtime at /api/copilotkit*)
   - **8660**: quickstart Worker (backend/, the doc's `npx wrangler dev`; doc 8000, --port)
-  - **8661**: page agents Worker (backend-pages/, one Durable Object agent per page, wrangler dev --port)
+  - **8661**: page agents Worker A (backend-a/): chat, look and feel, threads, frontend tools
+  - **8662**: page agents Worker B (backend-b/): generative UI
+  - **8663**: page agents Worker C (backend-c/): shared state, HITL, WebMCP, sub-agents
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - The doc's Worker port 8000 is overridden with `wrangler dev --port`; the frontend reaches it through the doc's own AGENT_URL.
 - No Cloudflare account: `wrangler dev` runs workerd locally with a local Durable Object store.
-- Env files: `backend/.dev.vars` and `backend-pages/.dev.vars` (OPENAI_API_KEY), `frontend/.env.local` (AGENT_URL, OPENAI_API_KEY, CPK_INTELLIGENCE_API_KEY).
+- Each guide page's agent is a Durable Object class in one of the page Workers, served at `/agents/<class in kebab case>`; names registered in `frontend/harness/agents-{a,b,c}.ts`.
+- Env files: `backend*/.dev.vars` (OPENAI_API_KEY, read by wrangler dev), `frontend/.env.local` (AGENT_URL, OPENAI_API_KEY, CPK_INTELLIGENCE_API_KEY).
 - Page statuses are taken from the team QA doc (new_testing_docs.docx), not probed.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, and for a working page its clip.

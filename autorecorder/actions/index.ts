@@ -1,6 +1,6 @@
 /**
  * Page id -> action. Pages not listed run the standard prompt-and-reply take.
- * OpenAI Agents (Python) + React. Only working pages are filmed; a take that fails is not delivered.
+ * Cloudflare Agents + React. Only working pages are filmed; a take that fails is not delivered.
  */
 import { type ActionContext, type PageActionHandler, type PageRecordConfig } from '../core/types';
 import { runStandardAction } from '../core/actions';
@@ -9,7 +9,6 @@ import { type Page } from 'playwright';
 import { waitForPageReady } from '../core/page-ready';
 import {
   runA2uiDynamicAction,
-  runAgentTriggerAction,
   runDocumentStreamAction,
   runGenuiAction,
     runHeadlessThreadsAction,
@@ -19,6 +18,8 @@ import {
   runRenderingInAppAction,
   runThreadsDrawerAction,
   runVoiceMicAction,
+  runUseInterruptAction,
+  runHeadlessInterruptAction,
   SCRIPTED,
 } from './openai-agents.actions';
 
@@ -31,8 +32,10 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   components: runKeyboardSendAction,
   a2ui: runA2uiDynamicAction, // #4
   'a2ui-dynamic': runA2uiDynamicAction, // #5
-  'rendering-in-app': runRenderingInAppAction, // harness route with agent="openai_agent"
+  'rendering-in-app': runRenderingInAppAction, // harness route with agent="assistant"
   'headless-threads': runHeadlessThreadsAction,
+  'use-interrupt': runUseInterruptAction, // interrupt turn: no assistant text
+  'headless-interrupts': runHeadlessInterruptAction,
   'a2ui-fixed': runPromptOrError,
   hashbrown: runKeyboardSendAction,
   // ✅ pages with a page-specific take
@@ -47,7 +50,6 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'components-markdown-mode': runKeyboardSendAction,
   'components-transports': runKeyboardSendAction,
   'open-generative-ui': runOpenGenUiAction,
-  'programmatic-control': runAgentTriggerAction,
   'state-streaming': runDocumentStreamAction,
   'state-rendering': runDocumentStreamAction,
   'mcp-apps': runPromptOrError,
@@ -55,7 +57,7 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   // The slot markers' copy badges are <button>s labelled "Input.SendButton", which the shared
   // chatSubmit selector (button:has-text("Send")) matched: the recorder clicked the badge, not send.
   slots: runKeyboardSendAction,
-  // Scripted takes (agent-config selects, multimodal attach) override the entries above.
+  // Scripted takes (multimodal attach) override the entries above.
   ...SCRIPTED,
 };
 

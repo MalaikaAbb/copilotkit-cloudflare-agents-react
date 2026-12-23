@@ -1,4 +1,5 @@
 "use client";
+// ADDED: the page uses UserBubble / AssistantBubble / the composer but never defines them; taken from the showcase demo.
 
 /** Three pulsing dots in an assistant-styled bubble while the agent thinks. */
 

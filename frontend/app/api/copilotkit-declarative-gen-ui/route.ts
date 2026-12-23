@@ -18,10 +18,10 @@ import {
 import { HttpAgent } from "@ag-ui/client";
 import { extractForwardedHeaders } from "@/lib/header-forwarding";
 
-const AGENT_URL = "http://localhost:8093"; // HARNESS: page agents run on 8093 (doc: process.env.AGENT_URL || "http://localhost:8000"; AGENT_URL in .env.local is the quickstart agent)
+const AGENT_URL = "http://localhost:8662/agents"; // CHANGED: group B page Worker (never 8000); the agent is a Durable Object class at /agents/<name> (showcase agent in backend-b/src/showcase/agents.ts)
 
 // Build per-request so inbound `x-aimock-context` (and other `x-*` headers)
-// is forwarded onto the outbound call to the Python agent_server. See
+// is forwarded onto the outbound call to the Cloudflare Worker. See
 // `src/lib/header-forwarding.ts` for the rationale.
 export const POST = async (req: NextRequest) => {
   try {
@@ -30,7 +30,7 @@ export const POST = async (req: NextRequest) => {
     const runtime = new CopilotRuntime({
       agents: {
         "declarative-gen-ui": new HttpAgent({
-          url: `${AGENT_URL}/declarative_gen_ui`,
+          url: `${AGENT_URL}/declarative-gen-ui`,
           headers,
         }),
       },

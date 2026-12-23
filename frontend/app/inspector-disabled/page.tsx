@@ -4,9 +4,9 @@
 import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
 
 export default function InspectorDisabledPage() {
-  const children = <CopilotChat agentId="openai_agent" />; // HARNESS: stands in for the doc's {children} (quickstart agent)
+  const children = <CopilotChat agentId="assistant" />; // HARNESS: stands in for the doc's {children} (quickstart agent)
   return (
-    // --- Doc: https://docs.copilotkit.ai/openai-agents-python/inspector (verbatim) ---
+    // --- Doc: https://docs.copilotkit.ai/cloudflare-agents/inspector (verbatim) ---
     <CopilotKit
       runtimeUrl="/api/copilotkit"
       enableInspector={false}

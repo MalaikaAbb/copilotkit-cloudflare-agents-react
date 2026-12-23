@@ -3,10 +3,21 @@
  "ui": "react",
  "repo": "cloudflare-agents-react",
  "docBase": "https://docs.copilotkit.ai/cloudflare-agents/",
- "versions": {},
+ "versions": {
+  "@copilotkit/react-core": "1.90.0",
+  "@copilotkit/runtime": "1.90.0",
+  "@ag-ui/client": "1.0.5",
+  "next": "16.4.5",
+  "react": "19.3.0",
+  "agents": "0.38.1",
+  "@ag-ui/cloudflare-agents": "0.2.2",
+  "ai": "7.1.18",
+  "@ai-sdk/openai": "4.0.143",
+  "wrangler": "4.177.0"
+ },
  "testedContext": {
-  "os": "Microsoft Windows 11 Pro",
-  "packageManager": "npm 11 (Node 26.7.0)"
+  "os": "Linux (Ubuntu, kernel 6.17)",
+  "packageManager": "npm (Node 24.16.0)"
  },
  "pages": [
   {
@@ -31,7 +42,9 @@
    "docPath": "prebuilt-components/chat",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -44,7 +57,9 @@
    "docPath": "prebuilt-components/sidebar",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -57,7 +72,9 @@
    "docPath": "prebuilt-components/popup",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -83,7 +100,9 @@
    "docPath": "custom-look-and-feel/css",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -96,7 +115,9 @@
    "docPath": "custom-look-and-feel/slots",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -122,8 +143,12 @@
    "docPath": "custom-look-and-feel/headless-ui",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    8
+   ],
+   "notes": [
+    "Note: generateMessageId, UserBubble, AssistantBubble and the composer are never defined (harness helpers, FINDINGS #8)."
+   ],
    "links": []
   },
   {
@@ -135,8 +160,12 @@
    "docPath": "custom-look-and-feel/reasoning-messages",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Note: no agent given; reasoning needs providerOptions.openai, not the hinted reasoning:{} shape (FINDINGS #10)."
+   ],
    "links": []
   },
   {
@@ -148,7 +177,9 @@
    "docPath": "multimodal-attachments",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -161,8 +192,12 @@
    "docPath": "voice",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Note: @/lib/cloudflare-agents is imported but never shown (harness file, FINDINGS #9)."
+   ],
    "links": []
   },
   {
@@ -174,8 +209,12 @@
    "docPath": "generative-ui/reasoning",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Note: no agent given; reasoning needs providerOptions.openai, not the hinted reasoning:{} shape (FINDINGS #10)."
+   ],
    "links": []
   },
   {
@@ -187,7 +226,9 @@
    "docPath": "prebuilt-components/copilot-threads-drawer",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -200,7 +241,9 @@
    "docPath": "headless-threads",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    12
+   ],
    "notes": [],
    "links": []
   },
@@ -213,8 +256,12 @@
    "docPath": "frontend-tools",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    11
+   ],
+   "notes": [
+    "Note: the agent is only an onAGUIRun fragment for the quickstart's agent (FINDINGS #11)."
+   ],
    "links": []
   },
   {
@@ -252,7 +299,9 @@
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [],
+   "findings": [
+    1
+   ],
    "notes": [
     "Issue: inconsistent examples for the frontend and the backend (team QA doc)."
    ],
@@ -267,7 +316,9 @@
    "docPath": "generative-ui/components",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [],
+   "findings": [
+    2
+   ],
    "notes": [
     "Issue: the example agent is the Built-in Agent, not a Cloudflare agent (team QA doc)."
    ],
@@ -347,7 +398,9 @@
    "docPath": "generative-ui/components/transports",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [],
+   "findings": [
+    3
+   ],
    "notes": [
     "Issue: markdown mode does not work (team QA doc)."
    ],
@@ -362,7 +415,9 @@
    "docPath": "generative-ui/components/markdown-mode",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [],
+   "findings": [
+    4
+   ],
    "notes": [
     "Issue: markdown mode does not work (team QA doc)."
    ],
@@ -468,7 +523,9 @@
    "docPath": "shared-state",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [],
+   "findings": [
+    5
+   ],
    "notes": [
     "Issue: the agent run fails with {\"error\":\"state is not defined\"} (team QA doc)."
    ],
@@ -483,7 +540,9 @@
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    14
+   ],
    "notes": [],
    "links": []
   },
@@ -496,7 +555,9 @@
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [],
+   "findings": [
+    6
+   ],
    "notes": [
     "Issue: the agent run fails with {\"error\":\"state is not defined\"} (team QA doc)."
    ],
@@ -511,7 +572,9 @@
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    15
+   ],
    "notes": [],
    "links": []
   },
@@ -524,7 +587,9 @@
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    15
+   ],
    "notes": [],
    "links": []
   },
@@ -537,7 +602,9 @@
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    16
+   ],
    "notes": [],
    "links": []
   },
@@ -550,7 +617,9 @@
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    16
+   ],
    "notes": [],
    "links": []
   },
@@ -563,7 +632,9 @@
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [],
+   "findings": [
+    7
+   ],
    "notes": [
     "Issue: does not work as documented (team QA doc; reason given only as a Loom recording: https://www.loom.com/share/e6802c975cfe43a1a6a22f792c2750af)."
    ],
@@ -578,7 +649,9 @@
    "docPath": "webmcp",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    17
+   ],
    "notes": [],
    "links": []
   },
@@ -591,7 +664,9 @@
    "docPath": "multi-agent/subagents",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    18
+   ],
    "notes": [],
    "links": []
   },

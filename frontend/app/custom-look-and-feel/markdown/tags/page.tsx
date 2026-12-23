@@ -1,5 +1,5 @@
 "use client"; // HARNESS
-// Doc: https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/markdown ("Restyle individual HTML tags"), verbatim
+// Doc: https://docs.copilotkit.ai/cloudflare-agents/custom-look-and-feel/markdown ("Restyle individual HTML tags"), verbatim
 import { CopilotChat } from "@copilotkit/react-core/v2";
 
 export function Chat() {

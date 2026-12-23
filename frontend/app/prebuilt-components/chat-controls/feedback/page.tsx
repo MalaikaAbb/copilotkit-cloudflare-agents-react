@@ -1,5 +1,5 @@
 "use client"; // HARNESS: Next route needs a client component
-// Doc: https://docs.copilotkit.ai/openai-agents-python/prebuilt-components/chat-controls ("Capture message feedback")
+// Doc: https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/chat-controls ("Capture message feedback")
 import { CopilotChat } from "@copilotkit/react-core/v2";
 
 // HARNESS: `analytics` is used by the snippet but never defined. Stub records calls on the page.

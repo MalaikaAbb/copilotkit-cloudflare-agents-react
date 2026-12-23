@@ -16,16 +16,16 @@ import {
 import { HttpAgent } from "@ag-ui/client";
 import { extractForwardedHeaders } from "@/lib/header-forwarding";
 
-const AGENT_URL = "http://localhost:8093"; // HARNESS: page agents run on 8093 (doc: process.env.AGENT_URL || "http://localhost:8000"; AGENT_URL in .env.local is the quickstart agent)
+const AGENT_URL = "http://localhost:8662/agents"; // CHANGED: group B page Worker (never 8000); the agent is a Durable Object class at /agents/<name> (showcase agent in backend-b/src/showcase/agents.ts)
 
 // Build per-request so inbound `x-aimock-context` (and other `x-*` headers)
-// is forwarded onto the outbound call to the Python agent_server. See
+// is forwarded onto the outbound call to the Cloudflare Worker. See
 // `src/lib/header-forwarding.ts` for the rationale.
 export const POST = async (req: NextRequest) => {
   try {
     const headers = extractForwardedHeaders(req);
     const a2uiFixedSchemaAgent = new HttpAgent({
-      url: `${AGENT_URL}/a2ui_fixed_schema`,
+      url: `${AGENT_URL}/a2ui-fixed-schema`,
       headers,
     });
 
@@ -38,6 +38,7 @@ export const POST = async (req: NextRequest) => {
         // forwards surfaces to the frontend — but we do NOT inject a runtime
         // `render_a2ui` tool on top of the agent's existing tools.
         injectA2UITool: false,
+        agents: ["a2ui-fixed-schema"], // CHANGED: the page's runtime snippet lists the agent: { injectA2UITool: false, agents: ["a2ui-fixed-schema"] }
       },
     });
 

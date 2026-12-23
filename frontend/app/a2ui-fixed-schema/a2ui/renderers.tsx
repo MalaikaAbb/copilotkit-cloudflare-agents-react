@@ -1,4 +1,5 @@
 "use client";
+// ADDED: imports, the s() helper and the demo primitives (../_components/) the page names but does not show; from the showcase demo.
 
 /**
  * A2UI catalog RENDERERS — React implementations for the custom components
@@ -98,7 +99,7 @@ export const renderers: CatalogRenderers<Definitions> = {
    * Button override: this is a pure-presentation demo, so the button just
    * renders its label. The schema declares an `action` for visual fidelity,
    * but the click handler is inert until the Python SDK exposes
-   * `action_handlers=` on `a2ui.render` (see `src/demo_agents/a2ui_fixed.py`).
+   * `action_handlers=` on `a2ui.render` (see `src/agents/a2ui_fixed.py`).
    */
   Button: ({ props, children }) => (
     <UIButton className="w-full">

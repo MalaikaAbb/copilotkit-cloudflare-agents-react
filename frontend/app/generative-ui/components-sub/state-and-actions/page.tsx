@@ -38,7 +38,7 @@ export default function Page() {
       <CartActions cart={cart} />
       <div className="flex h-screen">
         <div className="w-56 border-r p-4 text-sm"><b>Cart</b>{items.map((i) => <div key={i.productId}>{i.productId} x {i.quantity}</div>)}</div>
-        <div className="flex-1"><CopilotChat agentId="openai_agent" /></div>
+        <div className="flex-1"><CopilotChat agentId="assistant" /></div>
       </div>
     </CopilotKitProvider>
   );

@@ -1,4 +1,5 @@
 "use client";
+// ADDED: the page uses UserBubble / AssistantBubble / the composer but never defines them; taken from the showcase demo.
 
 /** Bottom-of-chat input. Enter sends, Shift+Enter inserts a newline. */
 

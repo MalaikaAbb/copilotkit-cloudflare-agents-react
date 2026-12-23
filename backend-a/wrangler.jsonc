@@ -1,13 +1,40 @@
 // HARNESS: page agents Worker, group A (no doc step: each guide page's agent is a Durable Object
 // class here, declared the way the quickstart's wrangler.jsonc declares Assistant).
-// The builder of group A adds one binding + one migration class per page agent.
 {
   "name": "agent-a",
   "main": "src/index.ts",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "durable_objects": {
-    "bindings": []
+    "bindings": [
+      { "name": "AgenticChat", "class_name": "AgenticChat" },
+      { "name": "PrebuiltSidebar", "class_name": "PrebuiltSidebar" },
+      { "name": "PrebuiltPopup", "class_name": "PrebuiltPopup" },
+      { "name": "ChatCustomizationCss", "class_name": "ChatCustomizationCss" },
+      { "name": "ChatSlots", "class_name": "ChatSlots" },
+      { "name": "HeadlessSimple", "class_name": "HeadlessSimple" },
+      { "name": "HeadlessComplete", "class_name": "HeadlessComplete" },
+      { "name": "MyAgent", "class_name": "MyAgent" },
+      { "name": "Voice", "class_name": "Voice" },
+      { "name": "Threads", "class_name": "Threads" },
+      { "name": "ReasoningDefault", "class_name": "ReasoningDefault" },
+      { "name": "ReasoningCustom", "class_name": "ReasoningCustom" },
+      { "name": "FrontendTools", "class_name": "FrontendTools" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": [] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": [
+    "AgenticChat",
+    "PrebuiltSidebar",
+    "PrebuiltPopup",
+    "ChatCustomizationCss",
+    "ChatSlots",
+    "HeadlessSimple",
+    "HeadlessComplete",
+    "MyAgent",
+    "Voice",
+    "Threads",
+    "ReasoningDefault",
+    "ReasoningCustom",
+    "FrontendTools"
+  ] }]
 }

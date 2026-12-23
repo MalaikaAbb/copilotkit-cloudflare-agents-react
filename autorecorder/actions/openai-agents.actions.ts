@@ -419,12 +419,6 @@ function scripted(steps: Step[]): PageActionHandler {
   };
 }
 export const SCRIPTED: Record<string, PageActionHandler> = {
-  'agent-config': scripted([
-    { select: 0, value: 'enthusiastic' },
-    { select: 1, value: 'beginner' },
-    { select: 2, value: 'detailed' },
-    { prompt: 'Explain what an API is.' },
-  ]),
   // The doc's attach path (+ button, pick a file), not the showcase's "Try with sample image"
   // button (that click attaches nothing).
   multimodal: scripted([
@@ -650,7 +644,7 @@ export const runOpenGenUiAction: PageActionHandler = openGenUiTake;
 // ---------------------------------------------------------------------------------------------
 // Render agent state in your app (#1): the doc's page (provider with no agent, Canvas calls
 // useAgent() with no id) crashes with "useAgent: Agent 'default' not found after runtime sync".
-// Then the harness copy (agent="openai_agent") shows the canvas working.
+// Then the harness copy (agent="assistant") shows the canvas working.
 // ---------------------------------------------------------------------------------------------
 const CRASH_TEXT = 'Reload to try again';
 const renderingInAppTake: PageActionHandler = async (page, config, root, ctx) => {
@@ -662,7 +656,7 @@ const renderingInAppTake: PageActionHandler = async (page, config, root, ctx) =>
     await glideTo(page, page.getByText(CRASH_TEXT).first(), 2500);
     await idleNudge(page);
     await sleep(5000);
-    ctx.fail("The doc's page crashes: useAgent: Agent 'default' not found after runtime sync (quickstart registers only openai_agent).");
+    ctx.fail("The doc's page crashes: useAgent: Agent 'default' not found after runtime sync (quickstart registers only assistant).");
   } else {
     const title = await probeText(page.locator('main.canvas h1'));
     ctx.warn(`The doc's page did not crash this time (canvas title: ${JSON.stringify(title)}).`);
@@ -674,7 +668,7 @@ const renderingInAppTake: PageActionHandler = async (page, config, root, ctx) =>
   ])(page, config, root, ctx);
 };
 /**
- * ✅ (minor: add agent="openai_agent" to the provider). The route is the harness
+ * ✅ (minor: add agent="assistant" to the provider). The route is the harness
  * copy with that one fix; the verbatim page stays in the repo.
  */
 export const runRenderingInAppAction: PageActionHandler = scripted([
@@ -769,20 +763,6 @@ export const runDocumentStreamAction: PageActionHandler = async (page, config, _
   await sleep(2500);
 };
 
-/** Programmatic control: click the page's "Run agent" button, wait for the agent's reply. */
-export const runAgentTriggerAction: PageActionHandler = async (page, _config, _root, ctx) => {
-  const btn = page.getByRole('button', { name: 'Run agent' }).first();
-  await btn.waitFor({ state: 'visible', timeout: 60000 });
-  await sleep(2000);
-  mark('click');
-  const before = await (await import('../core/actions')).getAssistantMessageCount(page);
-  await glideClick(page, btn);
-  const ok = await waitForAgentResponseCompletion(page, 2500, before).then(() => true).catch(() => false);
-  void checkpoint('reply', 'agent reply after Run agent', lastReply(page));
-  if (!ok) ctx.fail('No agent reply after clicking "Run agent".');
-  await sleep(2500);
-};
-
 /**
  * Voice: the demo uses the real mic. The take's browser plays `fakeMicWav` (pages config) as its
  * microphone (Chromium fake-media flags); click Transcribe, let the prompt play, click Finish, the
@@ -828,3 +808,41 @@ export const runVoiceMicAction: PageActionHandler = async (page, _config, _root,
   if (!reply) ctx.fail(`No reply to the transcribed prompt "${text}".`);
   await glideTo(page, page.locator(assistant).last(), 2500);
 };
+
+// ---------------------------------------------------------------------------------------------
+// Interrupts (Pausing the Agent for Input, Headless Interrupts): the run ends with an interrupt
+// and no assistant text, so the reply-based keyboard take does not apply. Type the prompt, wait
+// for the time picker the page renders, pick a slot, wait for the agent to resume.
+// ---------------------------------------------------------------------------------------------
+const interruptTake = (pickerText: string, doneText: string | null): PageActionHandler =>
+  async (page, config, _root, ctx) => {
+    const input = page.locator('textarea:visible, [contenteditable="true"]:visible').first();
+    await input.waitFor({ state: 'visible', timeout: 60000 });
+    await sleep(2000);
+    await glideClick(page, input);
+    await sleep(300);
+    await page.keyboard.type(config.prompt, { delay: 45 });
+    await sleep(400);
+    mark('send');
+    await page.keyboard.press('Enter');
+    const picker = page.getByText(pickerText, { exact: false }).first();
+    const shown = await picker.waitFor({ state: 'visible', timeout: 180000 }).then(() => true, () => false);
+    void checkpoint('interrupt', `"${pickerText}" visible`, () => probeText(page.getByText(pickerText, { exact: false })));
+    if (!shown) { ctx.fail(`The interrupt UI ("${pickerText}") never appeared.`); return; }
+    await sleep(2500);
+    const slot = page.getByText('Tomorrow 10:00 AM', { exact: false }).first();
+    if (!(await slot.waitFor({ state: 'visible', timeout: 30000 }).then(() => true, () => false))) {
+      ctx.fail('No time slot to pick in the interrupt UI.'); return;
+    }
+    mark('click');
+    await glideClick(page, slot);
+    if (doneText) {
+      const ok = await page.getByText(doneText, { exact: false }).first()
+        .waitFor({ state: 'visible', timeout: 120000 }).then(() => true, () => false);
+      void checkpoint('resume', `"${doneText}" visible`, () => probeText(page.getByText(doneText, { exact: false })));
+      if (!ok) ctx.fail(`The agent never resumed after the pick ("${doneText}" not shown).`);
+    }
+    await sleep(6000);
+  };
+export const runUseInterruptAction: PageActionHandler = interruptTake('Pick a time that works for you.', 'Booked');
+export const runHeadlessInterruptAction: PageActionHandler = interruptTake('Pick a time', null);

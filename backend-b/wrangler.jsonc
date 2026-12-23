@@ -7,7 +7,17 @@
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "durable_objects": {
-    "bindings": []
+    "bindings": [
+      { "name": "GenUiToolBased", "class_name": "GenUiToolBased" },
+      { "name": "McpApps", "class_name": "McpApps" },
+      { "name": "OpenGenUi", "class_name": "OpenGenUi" },
+      { "name": "OpenGenUiAdvanced", "class_name": "OpenGenUiAdvanced" },
+      { "name": "Showcase", "class_name": "Showcase" },
+      { "name": "A2uiFixedSchema", "class_name": "A2uiFixedSchema" },
+      { "name": "DeclarativeGenUi", "class_name": "DeclarativeGenUi" },
+      { "name": "ByocHashbrown", "class_name": "ByocHashbrown" },
+      { "name": "ByocJsonRender", "class_name": "ByocJsonRender" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": [] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GenUiToolBased", "McpApps", "OpenGenUi", "OpenGenUiAdvanced", "Showcase", "A2uiFixedSchema", "DeclarativeGenUi", "ByocHashbrown", "ByocJsonRender"] }]
 }

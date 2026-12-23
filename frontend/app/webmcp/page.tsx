@@ -1,6 +1,6 @@
 "use client";
 // HARNESS: mounts the doc's OrderSearch inside the existing CopilotKit setup (layout.tsx, quickstart
-// agent openai_agent), as the page says ("inside your existing CopilotKitProvider"), with a toggle
+// agent assistant), as the page says ("inside your existing CopilotKitProvider"), with a toggle
 // to check that unmounting unregisters the WebMCP tool.
 import { useState } from "react";
 import { CopilotSidebar } from "@copilotkit/react-core/v2";

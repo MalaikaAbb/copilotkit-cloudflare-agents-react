@@ -1,5 +1,5 @@
 "use client"; // HARNESS: Next route needs a client component
-// Doc: https://docs.copilotkit.ai/openai-agents-python/prebuilt-components/chat-controls ("Programmatically open or close")
+// Doc: https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/chat-controls ("Programmatically open or close")
 import { CopilotSidebar, useCopilotChatConfiguration } from "@copilotkit/react-core/v2";
 
 function OpenChatButton() {

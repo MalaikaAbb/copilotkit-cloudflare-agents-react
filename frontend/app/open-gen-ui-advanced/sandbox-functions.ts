@@ -1,4 +1,5 @@
-// @region[sandbox-function-registration]
+// Doc: the second half of the page.tsx block on the Open Generative UI page (the published block
+// carries this file after the page's JSX), verbatim.
 import { z } from "zod";
 
 /**
@@ -68,4 +69,3 @@ export const openGenUiSandboxFunctions = [
     },
   },
 ];
-// @endregion[sandbox-function-registration]

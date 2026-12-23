@@ -14,17 +14,13 @@ export function OrderSearch() {
       const orders = await searchOrders(status);
       return JSON.stringify(orders);
     },
-    webmcp: {
-      annotations: {
-        readOnlyHint: true,
-      },
-    },
+    webmcp: true,
   });
 
   return null;
 }
 
-// HARNESS: searchOrders is called above but never defined on the page. Fixed fake data.
+// ADDED: searchOrders is called above but never defined on the page. Fixed fake data.
 async function searchOrders(status: "open" | "shipped" | "delivered") {
   const all = [
     { id: "A-1001", status: "open", total: 42 },

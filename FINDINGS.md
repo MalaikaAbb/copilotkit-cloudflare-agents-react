@@ -1,49 +1,54 @@
-# Findings: CopilotKit docs, OpenAI Agents (Python) + React
+# Findings: CopilotKit docs, Cloudflare Agents + React
 
-Open doc defects for https://docs.copilotkit.ai/openai-agents-python (React pages), found by following each page verbatim in this harness.
+Open doc defects for https://docs.copilotkit.ai/cloudflare-agents (React pages). Page statuses and the dev blockers below come from the team's QA document (`new_testing_docs.docx`, Cloudflare Agents › React Guides); minor notes are what building each page verbatim in this harness needed.
 
-Stack: `@copilotkit/react-core` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/client` 1.0.5 (npm latest; the doc pins 1.0.2), Next.js 16.4.5, React 19.3.0 · `openai-agents` 0.26.0, `ag-ui-openai-agents` 0.2.0, FastAPI 0.165.0 · Node 26.7.0, npm 11, Python 3.13.15 · Microsoft Windows 11 Pro · docs snapshot 2026-11-18 (no drift on 2026-11-20 or 2026-11-23). CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/client` 1.0.5 (the doc pins 1.0.5), Next.js 16.4.5, React 19.3.0 · `agents` 0.38.1, `@ag-ui/cloudflare-agents` 0.2.2, `ai` 7.1.18, `@ai-sdk/openai` 4.0.143, `wrangler` 4.177.0 (workerd, local Durable Objects) · Node 24.16.0, npm · Linux (Ubuntu, kernel 6.17) · docs snapshot 2026-12-23. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers
 
-### [State and actions](https://docs.copilotkit.ai/openai-agents-python/generative-ui/components/state-and-actions)
+### [State Rendering](https://docs.copilotkit.ai/cloudflare-agents/generative-ui/state-rendering)
 
-**#3** Asked for product cards, `render_ui` is called, but the assistant message stays empty, no `ProductCard` renders and the cart never fills (2/2 CI runs). `shopUI` is split across several blocks on the page (merged into one catalog in the harness).
+**#1** The page's frontend and backend examples don't match each other, so the state card the page describes is not rendered when you follow it (team QA doc: "Inconsistent examples for frontend and backend"; recording: https://www.loom.com/share/fe54e855febc4549b8a632bff3041797).
 
-### [A2UI](https://docs.copilotkit.ai/openai-agents-python/generative-ui/a2ui)
+### [Components and surfaces](https://docs.copilotkit.ai/cloudflare-agents/generative-ui/components)
 
-**#4** The surface never renders, even on the page's own OpenAI Agents agent.
-- **Doc:** "The middleware finds tool results that contain A2UI operations. It renders them as surfaces in the chat." The agent is the one in the Dynamic Schema Code tab (`a2ui_dynamic.py`, `ag_ui_a2ui_toolkit`), used as is.
-- **Error (2/2 CI runs):** `A2UI render error: Cannot read properties of undefined (reading 'map')`.
+**#2** The example agent on the Cloudflare Agents page is the Built-in Agent, not a Cloudflare agent (wrong-framework code, QA-RULES §3) (team QA doc: "Built in agent given in example"; recording: https://www.loom.com/share/9dcc9ea6aeb64c648718d05ed429e8ff).
 
-### [Dynamic Schema A2UI](https://docs.copilotkit.ai/openai-agents-python/generative-ui/a2ui/dynamic-schema)
+### [Transports](https://docs.copilotkit.ai/cloudflare-agents/generative-ui/components/transports)
 
-**#5** Following the Code tab's OpenAI Agents agent (`a2ui_dynamic.py` with `ag_ui_a2ui_toolkit`), `generate_a2ui` runs and returns the surface, but it never renders.
-- **Doc:** "The A2UI middleware intercepts the stream and renders cards progressively as data items arrive."
-- **Error (2/2 CI runs):** `A2UI render error: Cannot read properties of undefined (reading 'map')` / `Unable to display this surface: Cannot read properties of undefined (reading 'map')`.
+**#3** Markdown mode, the transport the page walks through, does not render (team QA doc: "Markdown Mode not Working"; recording: https://www.loom.com/share/db52936807244b738883f6a44ebd19d7).
+
+### [Markdown mode](https://docs.copilotkit.ai/cloudflare-agents/generative-ui/components/markdown-mode)
+
+**#4** Markdown mode does not render the surface (team QA doc: "Markdown Mode not Working"; recording: https://www.loom.com/share/db52936807244b738883f6a44ebd19d7).
+
+### [Shared State](https://docs.copilotkit.ai/cloudflare-agents/shared-state)
+
+**#5** Every agent run fails.
+- **Error:** `{"error":"state is not defined"}` (team QA doc; recording: https://www.loom.com/share/e9d6a5e8c955498782ec102ca4b6e53d).
+- **Confirmed by harness:** built verbatim (quickstart agent plus both `src/agent/tools.ts` snippets, `backend-c/src/shared-state.ts`), the `set_notes` tool returns exactly that: `update(state, { notes })` uses a `state` accessor the page never defines.
+
+### [State Streaming](https://docs.copilotkit.ai/cloudflare-agents/shared-state/streaming)
+
+**#6** Every agent run fails.
+- **Error:** `{"error":"state is not defined"}` (team QA doc; recording: https://www.loom.com/share/2681b38038b6461a92489cc86de14dd3).
+- **Confirmed by harness:** built verbatim (`backend-c/src/state-streaming.ts`), the run ends with `RUN_ERROR "state is not defined"`, thrown at `state.get().document` in `onInputDelta`: `state` is never defined on the page.
+
+### [Governed Action Approval UI](https://docs.copilotkit.ai/cloudflare-agents/human-in-the-loop/governed-actions)
+
+**#7** The approval flow does not work as documented (team QA doc: "Issue", shown in its recording: https://www.loom.com/share/e6802c975cfe43a1a6a22f792c2750af). The page's only agent example is not a Cloudflare agent.
 
 ## Minor notes
 
-- **#1** Render agent state in your app: `useAgent()` with no id and the provider default to the `default` agent, the quickstart registers `openai_agent`; add `agent="openai_agent"` to the provider.
-- **#2** Headless Threads: `server.ts` registers the agent as `default` while the quickstart provider targets `openai_agent` (one-string rename); `agent` / `verifyAppSession` are never defined.
-- **#6** Fixed Schema A2UI: the agent and `flight_schema.json` are in the Code tab; `demo_agents._common` and the agent server are not shown.
-- **#7** Hashbrown: the agent and its prompt are in the Code tab; `demo_agents._common` is never shown.
-- **#24** JSON Render: the agent and its prompt are in the Code tab; `demo_agents._common` is never shown.
-- **#29** A2UI / Dynamic Schema: the `ag-ui-a2ui-toolkit` install the Code-tab agent imports is never mentioned.
-- **#8** `demo_agents._common` (`MODEL`, `chat_settings`) is imported on HITL, Sub-agents, Components as Tools, Frontend Tools and Fixed Schema A2UI but never shown.
-- **#9** Shared State: step 1's agent lists `tools=[set_notes]`, defined only in step 2.
-- **#10** State Streaming: `shared_state_streaming_agent` is mounted but never defined.
-- **#11** Tool Call Rendering: `SYSTEM_PROMPT`, `search_flights`, `get_stock_price`, `roll_d20` are never defined (NameError as published).
-- **#12** Programmatic Control: `agent_server.py` uses `AGENTS` and `lifespan` without defining them.
-- **#13** Reasoning / Reasoning Messages: no agent or model is given; the example model `gpt-6-luna` does not exist.
-- **#25** Slots: the snippets use placeholder components the page never defines (filled in from the showcase).
-- **#26** Markdown: the `.my-link` / `.my-heading` styles are never defined (harness style block added).
-- **#27** Threads Drawer: the Intelligence runtime setup is never shown (harness points `runtimeUrl` at it).
-- **#15** Open Generative UI: `VISUALIZATION_DESIGN_SKILL` is never defined. Adopt from A2UI: `Airport` / `Arrow` renderers never shown. Surfaces: `Product` / `ProductRow` never defined.
-- **#16** WebMCP: `searchOrders` is never defined. Governed actions: no page/provider shown; the only agent is LangGraph Python (interrupt path).
-- **#17** HITL overview steps 4–5 point to `useInterrupt`, whose page says "Use useHumanInTheLoop on this framework"; `_answers` in `SchedulerAgent` is undefined.
-- **#18** Voice: the doc's `${AGENT_URL}/voice` collides with the quickstart's `AGENT_URL` (`…/agent`), giving `/agent/voice`.
-- **#19** Headless UI logs `[langgraph-python:headless-simple]` (wrong framework label).
-- **#20** Chat controls: `analytics` undefined.
-- **#23** Standard catalog: all ~60 per-component links (`/openai-agents-python/generative-ui/components/standard-catalog/<component>`) are 404s.
-- **#21** Next.js logs `require('node:crypto').randomUUID()` "unstable value in a Client Component" from `CopilotKitProvider` on every route.
+- **#8** Headless UI: `generateMessageId` is used but never defined or imported; `UserBubble`, `AssistantBubble`, `visible` and the composer's input / send buttons are never defined (team QA doc says the same; harness helpers marked `ADDED:`).
+- **#9** Voice: the runtime route imports `cloudflareAgent`, `withForwardedHeaders` and `probeHeaderFetch` from `@/lib/cloudflare-agents`, a file no page shows (harness file marked `ADDED:`).
+- **#10** Reasoning / Reasoning Messages: no agent is given; the hint `reasoning: { effort: "high", summary: "auto" }` is the OpenAI API's shape, while the AI SDK takes `providerOptions.openai` (`reasoningEffort`, `reasoningSummary`); without it no reasoning card appears.
+- **#11** Frontend Tools: the agent code is only an `onAGUIRun` fragment, to be put "in the quickstart's agent".
+- **#12** Prebuilt components, CSS, Slots, Multimodal, Threads: no agent is shown for the page's agent name; the harness serves each with a copy of the quickstart's `Assistant` (`ADDED:`).
+- **#13** Next.js logs `require('node:crypto').randomUUID()` "unstable value in a Client Component" from `CopilotKitProvider` on every route (dev "N Issues" badge hidden, QA-RULES §1).
+- **#14** Render agent state in your app: the provider names no agent, so `useAgent()` looks for `default` while the quickstart registers `assistant` (one-string fix, `agent="assistant"`).
+- **#15** Agent Read-Only Context and HITL Overview: the page shows only the run loop (or no agent); the agent class and its system prompt are never shown (harness agent marked `ADDED:`).
+- **#16** Pausing the Agent for Input / Headless Interrupts: the base class around the doc's `onAGUIRun` and its imports are never shown.
+- **#17** WebMCP: `searchOrders` is never defined.
+- **#18** Sub-agents: the page never shows where the sub-agent tools' `state` comes from (the same gap as #5); the harness supplies it (`ADDED:`).
+- **#19** The agent snippets import `zod`, which no install step lists (it comes in through `ai`).

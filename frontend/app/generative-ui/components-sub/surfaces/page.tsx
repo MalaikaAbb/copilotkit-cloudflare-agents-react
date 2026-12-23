@@ -40,7 +40,7 @@ export default function Page() {
         <div className="flex-1 p-6"><h2 className="font-semibold mb-3">Featured Products</h2>
           <FeaturedProducts products={[{ name: "Classic Tee", price: 20 }, { name: "Canvas Tote", price: 15 }]} />
         </div>
-        <div className="w-[420px] border-l"><CopilotChat agentId="openai_agent" /></div>
+        <div className="w-[420px] border-l"><CopilotChat agentId="assistant" /></div>
       </div>
     </CopilotKitProvider>
   );

@@ -27,17 +27,20 @@ const SUB_AGENT_STYLE: Record<
 > = {
   research_agent: {
     label: "Research",
-    color: "bg-[#BEC2FF1A] text-[#010507] border-[#BEC2FF]",
+    color:
+      "bg-[#BEC2FF1A] text-[#010507] border-[#BEC2FF] dark:text-foreground",
     emoji: "🔎",
   },
   writing_agent: {
     label: "Writing",
-    color: "bg-[#85ECCE]/15 text-[#189370] border-[#85ECCE4D]",
+    color:
+      "bg-[#85ECCE]/15 text-[#189370] border-[#85ECCE4D] dark:text-[#85ECCE]",
     emoji: "✍️",
   },
   critique_agent: {
     label: "Critique",
-    color: "bg-[#FFAC4D]/12 text-[#010507] border-[#FFAC4D33]",
+    color:
+      "bg-[#FFAC4D]/12 text-[#010507] border-[#FFAC4D33] dark:text-foreground",
     emoji: "🧐",
   },
 };
