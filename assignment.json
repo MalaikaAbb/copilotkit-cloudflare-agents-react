@@ -4,9 +4,9 @@
  "repo": "cloudflare-agents-react",
  "docBase": "https://docs.copilotkit.ai/cloudflare-agents/",
  "versions": {
-  "@copilotkit/react-core": "1.90.0",
-  "@copilotkit/runtime": "1.90.0",
-  "@ag-ui/client": "1.0.5",
+  "@copilotkit/react-core": "1.93.2",
+  "@copilotkit/runtime": "1.93.2",
+  "@ag-ui/client": "1.0.8",
   "next": "16.4.5",
   "react": "19.3.0",
   "agents": "0.38.1",
