@@ -411,13 +411,9 @@
    "child": false,
    "docPath": "generative-ui/components/transports",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    3
-   ],
-   "notes": [
-    "Issue: markdown mode does not work (team QA doc)."
-   ],
+   "status": "✅",
+   "findings": [24],
+   "notes": [],
    "links": []
   },
   {
@@ -428,13 +424,9 @@
    "child": false,
    "docPath": "generative-ui/components/markdown-mode",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    4
-   ],
-   "notes": [
-    "Issue: markdown mode does not work (team QA doc)."
-   ],
+   "status": "✅",
+   "findings": [24],
+   "notes": [],
    "links": []
   },
   {
@@ -460,11 +452,9 @@
    "child": false,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [
-    22
-   ],
-   "notes": [],
+   "status": "❌",
+   "findings": [22, 25],
+   "notes": ["Issue: the dashboard never renders, the chat shows an A2UI render error."],
    "links": []
   },
   {

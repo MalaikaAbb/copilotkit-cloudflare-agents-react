@@ -14,13 +14,11 @@ Stack: `@copilotkit/react-core` 1.93.2, `@copilotkit/runtime` 1.93.2, `@ag-ui/cl
 
 **#2** The example agent on the Cloudflare Agents page is the Built-in Agent, not a Cloudflare agent (wrong-framework code, QA-RULES §3) (team QA doc: "Built in agent given in example"; recording: https://www.loom.com/share/9dcc9ea6aeb64c648718d05ed429e8ff).
 
-### [Transports](https://docs.copilotkit.ai/cloudflare-agents/generative-ui/components/transports)
+### [Dynamic Schema A2UI](https://docs.copilotkit.ai/cloudflare-agents/generative-ui/a2ui/dynamic-schema)
 
-**#3** Markdown mode, the transport the page walks through, does not render (team QA doc: "Markdown Mode not Working"; recording: https://www.loom.com/share/db52936807244b738883f6a44ebd19d7).
-
-### [Markdown mode](https://docs.copilotkit.ai/cloudflare-agents/generative-ui/components/markdown-mode)
-
-**#4** Markdown mode does not render the surface (team QA doc: "Markdown Mode not Working"; recording: https://www.loom.com/share/db52936807244b738883f6a44ebd19d7).
+**#25** The dashboard never renders: the agent says it is ready, and the chat shows a render error in its place.
+- **Error (6/6 tries, CI probes 2026-12-28 and 2026-12-29):** `A2UI render error: Cannot read properties of undefined (reading 'map')` / `Unable to display this surface: Cannot read properties of undefined (reading 'map')`.
+- **Doc:** "The A2UI middleware intercepts the stream and renders cards progressively as data items arrive."
 
 ### [Shared State](https://docs.copilotkit.ai/cloudflare-agents/shared-state)
 

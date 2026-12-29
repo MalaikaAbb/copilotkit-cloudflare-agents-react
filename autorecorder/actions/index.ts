@@ -10,7 +10,6 @@ import { waitForPageReady } from '../core/page-ready';
 import {
   runA2uiDynamicAction,
   runDocumentStreamAction,
-  runGenuiAction,
     runHeadlessThreadsAction,
   runKeyboardSendAction,
   runOpenGenUiAction,
@@ -27,11 +26,11 @@ import {
 export const ACTION_MAP: Record<string, PageActionHandler> = {
   voice: runVoiceMicAction, // spoken through the fake mic (fakeMicWav)
   // generative UI pages
-  'components-state-actions': runGenuiAction, // #3
+  'components-state-actions': runKeyboardSendAction, // answers with cards only, no assistant text
   // ✅: answers with a surface only (no assistant text), so the keyboard take's surface-as-reply check.
   components: runKeyboardSendAction,
   a2ui: runA2uiDynamicAction, // #4
-  'a2ui-dynamic': runA2uiDynamicAction, // #5
+  'a2ui-dynamic': runA2uiDynamicAction, // #25
   'rendering-in-app': runRenderingInAppAction, // harness route with agent="assistant"
   'headless-threads': runHeadlessThreadsAction,
   'use-interrupt': runUseInterruptAction, // interrupt turn: no assistant text
