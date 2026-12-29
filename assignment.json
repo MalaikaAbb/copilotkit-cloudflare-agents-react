@@ -382,9 +382,7 @@
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [
-    24
-   ],
+   "findings": [24, 26],
    "notes": [],
    "links": []
   },
