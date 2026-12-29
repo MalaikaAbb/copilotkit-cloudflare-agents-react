@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/cloudflare-agents (React pages). Page statuses and the dev blockers below come from the team's QA document (`new_testing_docs.docx`, Cloudflare Agents › React Guides); minor notes are what building each page verbatim in this harness needed.
 
-Stack: `@copilotkit/react-core` 1.93.2, `@copilotkit/runtime` 1.93.2, `@ag-ui/client` 1.0.8 (the doc pins 1.0.5), Next.js 16.4.5, React 19.3.0 · `agents` 0.38.1, `@ag-ui/cloudflare-agents` 0.2.2, `ai` 7.1.18, `@ai-sdk/openai` 4.0.143, `wrangler` 4.177.0 (workerd, local Durable Objects) · Node 24.16.0, npm · Linux (Ubuntu, kernel 6.17) · docs snapshot 2026-12-23. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/react-core` 1.93.2, `@copilotkit/runtime` 1.93.2, `@ag-ui/client` 1.0.9 (the doc pins 1.0.5), Next.js 16.4.5, React 19.3.0 · `agents` 0.38.1, `@ag-ui/cloudflare-agents` 0.2.2, `ai` 7.1.18, `@ai-sdk/openai` 4.0.143, `wrangler` 4.177.0 (workerd, local Durable Objects) · Node 24.16.0, npm · Linux (Ubuntu, kernel 6.17) · docs snapshot 2026-12-23. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers
 

@@ -6,7 +6,7 @@
  "versions": {
   "@copilotkit/react-core": "1.93.2",
   "@copilotkit/runtime": "1.93.2",
-  "@ag-ui/client": "1.0.8",
+  "@ag-ui/client": "1.0.9",
   "next": "16.4.5",
   "react": "19.3.0",
   "agents": "0.38.1",
